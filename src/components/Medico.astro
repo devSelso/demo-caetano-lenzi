@@ -4,10 +4,9 @@
     <div class="med">
       <div class="mono" data-rev>
         <b aria-hidden="true">CL</b>
-        <!-- Retrato (IA): se os arquivos não existirem, o main.ts remove a imagem e fica o monograma -->
+        {/* Retrato: se os arquivos não existirem, o main.ts remove a imagem e fica o monograma */}
         <picture class="mono__foto">
-          <source media="(max-width: 600px)" srcset="/medico-retrato-sm.webp" />
-          <img src="/medico-retrato.webp" alt="Retrato do Dr. Caetano Lenzi, cirurgião plástico" width="800" height="1000" loading="lazy" decoding="async" data-retrato />
+          <img src="/medico-retrato.webp" srcset="/medico-retrato-sm.webp 480w, /medico-retrato.webp 800w" sizes="(max-width: 899px) 220px, 420px" alt="Retrato do Dr. Caetano Lenzi, cirurgião plástico" width="800" height="1000" loading="lazy" decoding="async" data-retrato />
         </picture>
       </div>
       <div class="med__t">
