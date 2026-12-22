@@ -95,18 +95,18 @@ main { position: relative; z-index: 1; }
 .selo::before { content: ''; width: 48px; height: 1px; background: var(--terra); }
 .hero__h1 { font: 400 clamp(2.9rem, 6.3vw, 7rem)/.98 var(--serif); letter-spacing: -.015em; }
 .lin { text-wrap: balance; display: block; overflow: hidden; padding: .04em .06em .1em 0; margin-bottom: -.06em; }
-.pal { display: inline-block; animation: sobe 1.5s var(--lento) both; }
-.lin:nth-child(1) .pal:nth-child(1) { animation-delay: .1s; }
-.lin:nth-child(1) .pal:nth-child(2) { animation-delay: .18s; }
-.lin:nth-child(1) .pal:nth-child(3) { animation-delay: .26s; }
-.lin:nth-child(2) .pal:nth-child(1) { animation-delay: .34s; }
-.lin:nth-child(2) .pal:nth-child(2) { animation-delay: .42s; }
-.lin:nth-child(2) .pal:nth-child(3) { animation-delay: .5s; }
-.lin:nth-child(2) .pal:nth-child(4) { animation-delay: .58s; }
+.pal { display: inline-block; animation: sobe .8s var(--lento) both; }
+.lin:nth-child(1) .pal:nth-child(1) { animation-delay: .05s; }
+.lin:nth-child(1) .pal:nth-child(2) { animation-delay: .09s; }
+.lin:nth-child(1) .pal:nth-child(3) { animation-delay: .13s; }
+.lin:nth-child(2) .pal:nth-child(1) { animation-delay: .17s; }
+.lin:nth-child(2) .pal:nth-child(2) { animation-delay: .21s; }
+.lin:nth-child(2) .pal:nth-child(3) { animation-delay: .25s; }
+.lin:nth-child(2) .pal:nth-child(4) { animation-delay: .29s; }
 @keyframes sobe { from { transform: translateY(105%); } to { transform: none; } }
-.hero .lead { margin-top: 34px; max-width: 46ch; animation: surge 1.4s .7s var(--lento) both; }
-.cred { margin-top: 22px; font-size: 14px; letter-spacing: .06em; color: var(--cinza); animation: surge 1.4s .85s var(--lento) both; }
-.acao { margin-top: 38px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; animation: surge 1.4s 1s var(--lento) both; }
+.hero .lead { margin-top: 34px; max-width: 46ch; animation: surge 1s .35s var(--lento) both; }
+.cred { margin-top: 22px; font-size: 14px; letter-spacing: .06em; color: var(--cinza); animation: surge 1s .45s var(--lento) both; }
+.acao { margin-top: 38px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; animation: surge 1s .55s var(--lento) both; }
 .acao small { font-size: 14px; color: var(--cinza); max-width: 44ch; line-height: 1.5; }
 @keyframes surge { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .rolar { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--cinza); text-decoration: none; padding: 8px 14px; }
