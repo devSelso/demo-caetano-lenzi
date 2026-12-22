@@ -25,14 +25,16 @@ function estados(mobile: boolean): { id: string; e: Estado }[] {
     : { x: 0.5, y: 0, s: 0.92, rot: 0, open: 0, a: 1 };
   const lado = mobile ? 0 : 0.5;
   const topo = mobile ? 0.5 : 0;
-  const fim: Estado = { ...h, rot: 4 * PI, a: mobile ? 0.6 : 1 };
+  const fim: Estado = { ...h, rot: 4 * PI, a: mobile ? 0.45 : 1 };
   return [
     { id: 'inicio', e: h },
-    { id: 'abordagem', e: { x: lado, y: topo, s: mobile ? 0.8 : 1.12, rot: 0.8 * PI, open: 0.7, a: mobile ? 0.22 : 0.4 } },
-    { id: 'procedimentos', e: { x: lado, y: topo, s: mobile ? 0.9 : 1.4, rot: 1.6 * PI, open: 1, a: mobile ? 0.16 : 0.24 } },
+    { id: 'abordagem', e: { x: lado, y: topo, s: mobile ? 0.8 : 1.12, rot: 0.8 * PI, open: 0.7, a: mobile ? 0.14 : 0.4 } },
+    { id: 'procedimentos', e: { x: lado, y: topo, s: mobile ? 0.9 : 1.4, rot: 1.6 * PI, open: 1, a: mobile ? 0.1 : 0.24 } },
     { id: 'consulta', e: { x: lado, y: topo, s: 1, rot: 2.4 * PI, open: 0.5, a: 0 } },
-    { id: 'medico', e: { x: mobile ? 0 : 0.55, y: topo, s: mobile ? 0.8 : 1.05, rot: 3.2 * PI, open: 0.35, a: mobile ? 0.2 : 0.5 } },
+    { id: 'medico', e: { x: mobile ? 0 : 0.55, y: topo, s: mobile ? 0.8 : 1.05, rot: 3.2 * PI, open: 0.35, a: mobile ? 0.12 : 0.5 } },
     { id: 'duvidas', e: { x: lado, y: topo, s: 1, rot: 3.5 * PI, open: 0.2, a: 0 } },
+    // só reaparece quando o bloco final ocupa a tela (sem pedaço de forma cortado abaixo de "Onde fica")
+    { id: 'agendar-topo', e: { x: lado, y: topo, s: 1, rot: 3.6 * PI, open: 0.2, a: 0 } },
     { id: 'agendar', e: fim },
   ];
 }
@@ -181,11 +183,11 @@ async function montar(renderer: WebGLRenderer, { canvas, mobile, quadro }: Opcoe
       camera.updateProjectionMatrix();
     }
     paradas = estados(mobile).map(({ id, e }) => {
-      const el = document.getElementById(id);
+      const el = document.getElementById(id === 'agendar-topo' ? 'agendar' : id);
       if (!el) return { y: 0, e };
       const r = el.getBoundingClientRect();
       const topo = r.top + window.scrollY;
-      const y = id === 'inicio' ? 0 : id === 'agendar' ? topo + r.height - altura : topo + r.height / 2 - altura / 2;
+      const y = id === 'inicio' ? 0 : id === 'agendar-topo' ? topo : id === 'agendar' ? topo + r.height - altura : topo + r.height / 2 - altura / 2;
       return { y: Math.max(0, y), e };
     });
     for (let i = 1; i < paradas.length; i++) paradas[i].y = Math.max(paradas[i].y, paradas[i - 1].y + 1);
