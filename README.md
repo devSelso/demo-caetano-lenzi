@@ -1,6 +1,6 @@
 # Lenzi Cirurgia Plástica (modelo de landing page da Splash)
 
-Landing page em Astro com cena 3D em Three.js. CRM/RQE `00000`, WhatsApp da Splash e `noindex`.
+Landing page em Astro com cena 3D em Three.js. CRM-RS 106912 e RQE 73558 (inventados), WhatsApp da Splash e `noindex`.
 
 Retrato do médico (gerado por IA): `public/medico-retrato.webp` (800x1000) e `public/medico-retrato-sm.webp` (480x600). Se faltarem, a seção mostra o monograma "CL".
 

@@ -1,4 +1,4 @@
-// Dados do site. CRM/RQE 00000; o WhatsApp é o da Splash Sistemas.
+// Dados do site. CRM-RS 106912, RQE 73558 (inventados); o WhatsApp é o da Splash Sistemas.
 export const WA_MSG =
   'Oi, Selso! Vi o modelo de landing page de cirurgia plástica no site da Splash e quero um site assim.';
 export const WA_URL = `https://wa.me/5551982135882?text=${encodeURIComponent(WA_MSG)}`;
