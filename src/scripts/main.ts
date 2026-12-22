@@ -2,7 +2,8 @@
 const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const conexao = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
 const economia = !!conexao?.saveData;
-const celular = matchMedia('(max-width: 899px)').matches || matchMedia('(pointer: coarse)').matches;
+// "celular" = tela estreita ou toque (sem mouse): cena simplificada e sem Lenis
+const celular = matchMedia('(max-width: 899px)').matches || matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches;
 const quadro = new URLSearchParams(location.search).has('quadro');
 
 // Menu do celular
@@ -21,14 +22,20 @@ if (btn && painel) {
 
 const cena = document.getElementById('cena');
 const img = document.getElementById('cena-fallback') as HTMLImageElement | null;
+if (celular) cena?.classList.add('cena--m');
 
-// Sem WebGL, economia de dados ou movimento reduzido: aparece o quadro do herói, parado.
-function quadroEstatico() {
+function webglOk() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch { return false; }
+}
+
+// Quadro do herói parado: serve de pôster enquanto a cena 3D monta e de versão final sem WebGL,
+// com economia de dados ou com movimento reduzido.
+function mostrarQuadro(final: boolean) {
   if (!img || !cena) return;
-  img.src = '/fita-hero.webp';
-  img.hidden = false;
-  img.classList.add('cena__img--on');
-  cena.classList.add('cena--estatica');
+  cena.classList.add(final ? 'cena--estatica' : 'cena--poster');
 }
 
 function quandoOcioso(fn: () => void) {
@@ -37,31 +44,40 @@ function quandoOcioso(fn: () => void) {
   else addEventListener('load', rodar, { once: true });
 }
 
+// A cena 3D é o trabalho mais pesado da página: só monta na primeira interação ou, no máximo, depois de ms.
+function quandoInteragir(fn: () => void, ms: number) {
+  const eventos = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'];
+  let feito = false;
+  const ir = () => {
+    if (feito) return;
+    feito = true;
+    clearTimeout(t);
+    eventos.forEach((e) => removeEventListener(e, ir));
+    fn();
+  };
+  const t = setTimeout(ir, ms);
+  eventos.forEach((e) => addEventListener(e, ir, { passive: true }));
+}
+
 if (quadro) {
   document.documentElement.classList.add('quadro');
-  import('./scene').then(({ iniciarCena, webglOk }) => {
+  import('./scene').then(async ({ iniciarCena }) => {
     if (!webglOk()) return;
-    iniciarCena({ canvas: document.getElementById('cena-canvas') as HTMLCanvasElement, mobile: false, quadro: true });
+    await iniciarCena({ canvas: document.getElementById('cena-canvas') as HTMLCanvasElement, mobile: false, quadro: true });
     cena?.classList.add('cena--on');
     (window as unknown as { __quadroPronto: boolean }).__quadroPronto = true;
   });
 } else {
-  quandoOcioso(async () => {
-    if (reduzir || economia) {
-      quadroEstatico();
-    } else {
-      const { iniciarCena, webglOk } = await import('./scene');
-      if (!webglOk()) quadroEstatico();
-      else {
-        try {
-          iniciarCena({ canvas: document.getElementById('cena-canvas') as HTMLCanvasElement, mobile: celular, quadro: false });
-          requestAnimationFrame(() => cena?.classList.add('cena--on'));
-        } catch { quadroEstatico(); }
-      }
-    }
-    if (!reduzir) {
-      const { iniciarAnimacoes } = await import('./anim');
-      iniciarAnimacoes({ celular });
-    }
+  quandoOcioso(() => {
+    if (!reduzir) import('./anim').then((m) => m.iniciarAnimacoes({ celular }));
+    if (reduzir || economia || !('WebGLRenderingContext' in window)) { mostrarQuadro(true); return; }
+    mostrarQuadro(false);
+    quandoInteragir(async () => {
+      try {
+        const { iniciarCena } = await import('./scene');
+        await iniciarCena({ canvas: document.getElementById('cena-canvas') as HTMLCanvasElement, mobile: celular, quadro: false });
+        requestAnimationFrame(() => requestAnimationFrame(() => cena?.classList.add('cena--on')));
+      } catch { mostrarQuadro(true); }
+    }, 3500);
   });
 }

@@ -19,8 +19,7 @@ import Cta from '../components/Cta.astro';
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <div class="cena" id="cena" aria-hidden="true">
     <canvas id="cena-canvas" width="300" height="150"></canvas>
-    <img id="cena-fallback" class="cena__img" alt="" width="1200" height="1200" decoding="async" hidden />
-    <noscript><img class="cena__img cena__img--on" src="/fita-hero.webp" alt="" width="1200" height="1200" /></noscript>
+    <div id="cena-fallback" class="cena__img cena__img--on"></div>
   </div>
   <Header />
   <main id="conteudo">

@@ -26,8 +26,8 @@ export function iniciarAnimacoes({ celular }: { celular: boolean }) {
 
   // Títulos serifados: revelados por linha, com máscara
   const entrada = (el: Element) => ({ trigger: el, start: 'top 86%', once: true });
-  document.fonts.ready.then(() => {
-    document.querySelectorAll<HTMLElement>('[data-linhas]').forEach((el) => {
+  // SplitText só quando o título está perto da tela (evita trabalho todo de uma vez na carga)
+  const dividir = (el: HTMLElement) => {
       SplitText.create(el, {
         type: 'lines', mask: 'lines', autoSplit: true,
         onSplit: (self) =>
@@ -37,8 +37,16 @@ export function iniciarAnimacoes({ celular }: { celular: boolean }) {
             scrollTrigger: entrada(el),
           }),
       });
-    });
-    ScrollTrigger.refresh();
+  };
+  document.fonts.ready.then(() => {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        dividir(e.target as HTMLElement);
+      });
+    }, { rootMargin: '600px 0px' });
+    document.querySelectorAll<HTMLElement>('[data-linhas]').forEach((el) => io.observe(el));
   });
 
   // Rótulos numerados e blocos: surgem devagar
