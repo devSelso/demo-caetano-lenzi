@@ -37,6 +37,8 @@ function estados(mobile: boolean): { id: string; e: Estado }[] {
   ];
 }
 
+// celular (sem clearcoat): gira o ambiente fixo para o reflexo terracota aparecer na pose do herói
+const ENV_MOBILE = { x: 0, y: 1.6 };
 const suave = (t: number) => t * t * (3 - 2 * t);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const proximoQuadro = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
@@ -96,9 +98,12 @@ function montarGeometria(su: number, sv: number) {
 }
 
 export async function iniciarCena(op: OpcoesCena) {
-  const renderer = new WebGLRenderer({
-    canvas: op.canvas, antialias: !op.mobile, alpha: true, powerPreference: op.mobile ? 'default' : 'high-performance',
-  });
+  // Testa o suporte antes de criar o renderer: sem WebGL, falha em silêncio (o three imprime 3 erros no console)
+  // e o main.ts mantém o pôster. O contexto criado aqui é o mesmo que o renderer usa.
+  const attrs = { antialias: !op.mobile, alpha: true, powerPreference: op.mobile ? 'default' : 'high-performance' } as const;
+  const gl = (op.canvas.getContext('webgl2', attrs) ?? op.canvas.getContext('webgl', attrs)) as WebGLRenderingContext | null;
+  if (!gl) throw new Error('sem-webgl');
+  const renderer = new WebGLRenderer({ canvas: op.canvas, context: gl, ...attrs });
   try {
     return await montar(renderer, op);
   } catch (e) {
@@ -124,7 +129,7 @@ async function montar(renderer: WebGLRenderer, { canvas, mobile, quadro }: Opcoe
   const su = mobile ? 96 : 240, sv = mobile ? 8 : 20;
   const geo = montarGeometria(su, sv);
   const mat = mobile
-    ? new MeshStandardMaterial({ color: new Color('#3a3d42'), metalness: 1, roughness: 0.34, envMapIntensity: 1.7, side: DoubleSide })
+    ? new MeshStandardMaterial({ color: new Color('#4a4e54'), metalness: 1, roughness: 0.2, envMapIntensity: 2.4, side: DoubleSide })
     : new MeshPhysicalMaterial({
         color: new Color('#3a3d42'), metalness: 1, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.06,
         envMapIntensity: 1.7, side: DoubleSide,
@@ -209,8 +214,8 @@ async function montar(renderer: WebGLRenderer, { canvas, mobile, quadro }: Opcoe
     grupo.rotation.y = mouse.x * 0.45;
     fita.rotation.z = t * 0.07 + atual.rot;
     luz.position.set(mouse.x * 5, -mouse.y * 4 + 1, 5);
-    scene.environmentRotation.y = mouse.x * 0.5;
-    scene.environmentRotation.x = mouse.y * 0.25;
+    scene.environmentRotation.y = mouse.x * 0.5 + (mobile ? ENV_MOBILE.y : 0);
+    scene.environmentRotation.x = mouse.y * 0.25 + (mobile ? ENV_MOBILE.x : 0);
     uOpen.value = atual.open;
     const op = Math.round(Math.max(0, Math.min(1, atual.a)) * 200) / 200;
     if (op !== opAtual) { opAtual = op; canvas.style.opacity = String(op); }
