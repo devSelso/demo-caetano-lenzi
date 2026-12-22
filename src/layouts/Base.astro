@@ -7,7 +7,6 @@ import titulo from '@fontsource/instrument-serif/files/instrument-serif-latin-40
 
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -18,14 +17,12 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#15171A" />
-    <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={titulo} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
   </head>
   <body>
     <slot />

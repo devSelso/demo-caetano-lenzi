@@ -20,6 +20,9 @@ export function iniciarAnimacoes({ celular }: { celular: boolean }) {
         if (!alvo) return;
         e.preventDefault();
         lenis.scrollTo(alvo as HTMLElement, { offset: -68, duration: 1.6 });
+        // o preventDefault tira o foco nativo: move o foco para o alvo (skip link e menu, WCAG 2.4.1)
+        (alvo as HTMLElement).setAttribute('tabindex', '-1');
+        (alvo as HTMLElement).focus({ preventScroll: true });
       });
     });
   }

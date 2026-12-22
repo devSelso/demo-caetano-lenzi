@@ -1,8 +1,8 @@
 ---
 import { WA_URL } from '../data';
-interface Props { class?: string; small?: boolean; }
-const { class: cls = '', small = false } = Astro.props;
+interface Props { class?: string; small?: boolean; pos: 'cabecalho' | 'heroi' | 'final' | 'barra'; }
+const { class: cls = '', small = false, pos } = Astro.props;
 ---
-<a class={`btn ${small ? 'btn--sm' : ''} ${cls}`} href={WA_URL} target="_blank" rel="noopener" data-wa-click data-magnetic>
+<a class={`btn ${small ? 'btn--sm' : ''} ${cls}`} href={WA_URL} target="_blank" rel="noopener" data-wa-click={pos} data-magnetic>
   <span class="btn__t"><slot /></span>
 </a>

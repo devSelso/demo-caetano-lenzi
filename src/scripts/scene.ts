@@ -95,11 +95,22 @@ function montarGeometria(su: number, sv: number) {
   return g;
 }
 
-export async function iniciarCena({ canvas, mobile, quadro }: OpcoesCena) {
-  // Quadro 1: renderer, malha e material (barato)
+export async function iniciarCena(op: OpcoesCena) {
   const renderer = new WebGLRenderer({
-    canvas, antialias: !mobile, alpha: true, powerPreference: mobile ? 'default' : 'high-performance',
+    canvas: op.canvas, antialias: !op.mobile, alpha: true, powerPreference: op.mobile ? 'default' : 'high-performance',
   });
+  try {
+    return await montar(renderer, op);
+  } catch (e) {
+    // falha no HDR ou nos shaders: libera o renderer e o contexto WebGL antes de cair no pôster
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw e;
+  }
+}
+
+async function montar(renderer: WebGLRenderer, { canvas, mobile, quadro }: OpcoesCena) {
+  // Quadro 1: malha e material (barato)
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
