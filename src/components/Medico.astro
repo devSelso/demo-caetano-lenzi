@@ -2,8 +2,13 @@
   <div class="w">
     <p class="num"><b>04</b> O médico</p>
     <div class="med">
-      <div class="mono" role="img" aria-label="Monograma CL, Dr. Caetano Lenzi" data-rev>
+      <div class="mono" data-rev>
         <b aria-hidden="true">CL</b>
+        <!-- Retrato (IA): se os arquivos não existirem, o main.ts remove a imagem e fica o monograma -->
+        <picture class="mono__foto">
+          <source media="(max-width: 600px)" srcset="/medico-retrato-sm.webp" />
+          <img src="/medico-retrato.webp" alt="Retrato do Dr. Caetano Lenzi, cirurgião plástico" width="800" height="1000" loading="lazy" decoding="async" data-retrato />
+        </picture>
       </div>
       <div class="med__t">
         <h2 id="t-medico" class="tit tit--m" data-linhas>Dr. Caetano Lenzi</h2>

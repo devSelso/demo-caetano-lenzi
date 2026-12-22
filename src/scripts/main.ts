@@ -20,6 +20,13 @@ if (btn && painel) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
 }
 
+// Retrato do médico: sem arquivo, remove a imagem e mantém o monograma
+document.querySelectorAll<HTMLImageElement>('[data-retrato]').forEach((im) => {
+  const tirar = () => im.closest('picture')?.remove();
+  im.addEventListener('error', tirar, { once: true });
+  if (im.complete && im.naturalWidth === 0 && im.currentSrc) tirar();
+});
+
 const cena = document.getElementById('cena');
 const img = document.getElementById('cena-fallback') as HTMLImageElement | null;
 if (celular) cena?.classList.add('cena--m');

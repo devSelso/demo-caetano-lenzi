@@ -145,6 +145,10 @@ main { position: relative; z-index: 1; }
 .med { display: grid; grid-template-columns: minmax(240px, 5fr) 7fr; gap: clamp(32px, 6vw, 110px); align-items: center; }
 .mono { aspect-ratio: 1; max-width: 420px; width: 100%; border: 1px solid rgb(239 235 228 / .28); display: grid; place-items: center; position: relative; background: rgb(21 23 26 / .6); }
 .mono::after { content: ''; position: absolute; inset: 14px; border: 1px solid var(--terra); opacity: .7; }
+.mono:has(img) { aspect-ratio: 4 / 5; }
+.mono__foto { position: absolute; inset: 0; display: block; }
+.mono__foto img { width: 100%; height: 100%; object-fit: cover; }
+.mono:has(img)::after { pointer-events: none; }
 .mono b { font: italic 400 clamp(6rem, 12vw, 11rem)/1 var(--serif); color: var(--marfim); }
 .med .lead { margin-top: 24px; }
 .reg { margin-top: 28px; display: grid; gap: 8px; color: var(--cinza); font-size: 15px; max-width: 56ch; }
