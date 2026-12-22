@@ -1,0 +1,19 @@
+---
+import { passos } from '../data';
+---
+<section class="sec sec--clara" id="consulta" aria-labelledby="t-consulta">
+  <div class="w">
+    <p class="num"><b>03</b> A consulta</p>
+    <h2 id="t-consulta" class="tit" data-linhas>Como é a <em>primeira consulta.</em></h2>
+    <ol class="passos">
+      {passos.map((p, i) => (
+        <li class="passo" data-rev>
+          <span class="passo__n" aria-hidden="true">{['i', 'ii', 'iii', 'iv'][i]}</span>
+          <h3>{p.t}</h3>
+          <p>{p.p}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="levar"><b>O que levar:</b> documento, exames e laudos anteriores, lista de remédios e a lista das suas dúvidas.</p>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import { procedimentos } from '../data';
+---
+<section class="sec sec--grafite2" id="procedimentos" aria-labelledby="t-proc">
+  <div class="w">
+    <p class="num"><b>02</b> Procedimentos</p>
+    <h2 id="t-proc" class="tit" data-linhas>O que é avaliado em consulta.</h2>
+    <ul class="proc">
+      {procedimentos.map((p, i) => (
+        <li class="proc__li" data-rev>
+          <span class="proc__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="proc__c">
+            <h3>{p.t}</h3>
+            <p>{p.p}</p>
+          </div>
+          <span class="proc__seta" aria-hidden="true">→</span>
+        </li>
+      ))}
+    </ul>
+    <p class="nota">Esta lista é informativa. A indicação de qualquer procedimento só é definida depois da avaliação médica, e os resultados variam de pessoa para pessoa.</p>
+  </div>
+</section>

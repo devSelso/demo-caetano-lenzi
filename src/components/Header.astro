@@ -1,0 +1,24 @@
+---
+import Cta from './Cta.astro';
+const links = [
+  ['#abordagem', 'Abordagem'], ['#procedimentos', 'Procedimentos'], ['#consulta', 'A consulta'],
+  ['#medico', 'O médico'], ['#duvidas', 'Dúvidas'],
+];
+---
+<header class="topo" id="topo">
+  <div class="w topo__in">
+    <a class="marca" href="#inicio" aria-label="Lenzi Cirurgia Plástica, início">Lenzi</a>
+    <nav class="topo__nav" aria-label="Principal">
+      {links.map(([h, t]) => <a href={h}>{t}</a>)}
+    </nav>
+    <div class="topo__acoes">
+      <Cta small>Agendar</Cta>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-m" data-menu>
+        <span class="menu-btn__l" aria-hidden="true"></span><span class="sr">Menu</span>
+      </button>
+    </div>
+  </div>
+  <nav class="menu-m" id="menu-m" aria-label="Principal (celular)" hidden>
+    {links.map(([h, t]) => <a href={h}>{t}</a>)}
+  </nav>
+</header>

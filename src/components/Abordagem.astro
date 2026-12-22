@@ -1,0 +1,18 @@
+---
+import { principios } from '../data';
+---
+<section class="sec sec--escura" id="abordagem" aria-labelledby="t-abordagem">
+  <div class="w">
+    <p class="num"><b>01</b> Abordagem</p>
+    <h2 id="t-abordagem" class="tit" data-linhas>Antes de falar em cirurgia, <em>falamos de você.</em></h2>
+    <div class="principios">
+      {principios.map((p) => (
+        <article class="principio" data-rev>
+          <span class="principio__n" aria-hidden="true">{p.n}</span>
+          <h3>{p.t}</h3>
+          <p>{p.p}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

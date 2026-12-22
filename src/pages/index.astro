@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Abordagem from '../components/Abordagem.astro';
+import Procedimentos from '../components/Procedimentos.astro';
+import Consulta from '../components/Consulta.astro';
+import Medico from '../components/Medico.astro';
+import Duvidas from '../components/Duvidas.astro';
+import Onde from '../components/Onde.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Footer from '../components/Footer.astro';
+import Cta from '../components/Cta.astro';
+---
+<Base
+  title="Cirurgia plástica em Porto Alegre | Dr. Caetano Lenzi"
+  description="Consulta de cirurgia plástica em Porto Alegre com o Dr. Caetano Lenzi. Atendimento particular, com hora marcada, tempo e conversa."
+>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <div class="cena" id="cena" aria-hidden="true">
+    <canvas id="cena-canvas" width="300" height="150"></canvas>
+    <img id="cena-fallback" class="cena__img" alt="" width="1200" height="1200" decoding="async" hidden />
+    <noscript><img class="cena__img cena__img--on" src="/fita-hero.webp" alt="" width="1200" height="1200" /></noscript>
+  </div>
+  <Header />
+  <main id="conteudo">
+    <Hero />
+    <Abordagem />
+    <Procedimentos />
+    <Consulta />
+    <Medico />
+    <Duvidas />
+    <Onde />
+    <CtaFinal />
+  </main>
+  <Footer />
+  <div class="barra"><Cta>Agendar pelo WhatsApp</Cta></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span>Agendar</span></div>
+  <script>import '../scripts/main';</script>
+</Base>

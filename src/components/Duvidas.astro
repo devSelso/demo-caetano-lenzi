@@ -1,0 +1,17 @@
+---
+import { faq } from '../data';
+---
+<section class="sec sec--clara" id="duvidas" aria-labelledby="t-faq">
+  <div class="w">
+    <p class="num"><b>05</b> Dúvidas</p>
+    <h2 id="t-faq" class="tit" data-linhas>Perguntas frequentes.</h2>
+    <div class="faq">
+      {faq.map((f) => (
+        <details class="faq__i" data-rev>
+          <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

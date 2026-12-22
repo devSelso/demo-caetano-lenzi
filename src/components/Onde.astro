@@ -1,0 +1,26 @@
+---
+import { MAPS_URL } from '../data';
+---
+<section class="sec sec--clara2" id="onde" aria-labelledby="t-onde">
+  <div class="w">
+    <p class="num"><b>06</b> Onde fica</p>
+    <h2 id="t-onde" class="tit" data-linhas>Consultório em Porto Alegre.</h2>
+    <div class="onde">
+      <div class="onde__t" data-rev>
+        <p>Av. Carlos Gomes, 1020, sala 1105, Boa Vista.<br />Segunda a sexta, das 9h às 18h, com hora marcada.<br />WhatsApp (51) 98213-5882.</p>
+        <a class="btn btn--escuro" href={MAPS_URL} target="_blank" rel="noopener" data-magnetic><span class="btn__t">Como chegar</span></a>
+      </div>
+      <div class="mapa" role="img" aria-label="Mapa ilustrativo, sem escala" data-rev>
+        <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M0 60H400M0 120H400M0 180H400M0 240H400M80 0V300M160 0V300M240 0V300M320 0V300" opacity=".22"/>
+            <path d="M0 210C80 190 130 120 230 130S350 60 400 40" stroke-width="10" opacity=".14"/>
+            <path d="M40 0L120 300" stroke-width="6" opacity=".14"/>
+          </g>
+          <circle cx="232" cy="130" r="26" fill="#C2563A" opacity=".18"/>
+          <circle cx="232" cy="130" r="9" fill="#C2563A"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
